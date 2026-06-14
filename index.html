@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>Win64 API - 官网中文版</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",system-ui,sans-serif;}
+        body{background:#f8f9fa;color:#333;line-height:1.7;}
+        .header-nav{background:#1f2937;padding:0 5%;position:sticky;top:0;z-index:100;}
+        .nav-wrap{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;}
+        .logo{color:#fff;font-size:1.6rem;font-weight:bold;text-decoration:none;}
+        .nav-menu a{color:#d1d5db;text-decoration:none;margin-left:28px;font-size:1rem;transition:color 0.25s;}
+        .nav-menu a:hover{color:#3b82f6;}
+        .nav-menu a.active{color:#3b82f6;}
+        .banner{background:linear-gradient(120deg,#2563eb,#1d4ed8);color:#fff;padding:70px 5%;text-align:center;}
+        .banner h1{font-size:3rem;margin-bottom:16px;}
+        .banner p{font-size:1.2rem;max-width:800px;margin:0 auto 32px;opacity:0.92;}
+        .btn{display:inline-block;padding:12px 32px;background:#fff;color:#1d4ed8;border-radius:8px;text-decoration:none;font-weight:600;transition:all 0.25s;}
+        .btn:hover{transform:translateY(-3px);box-shadow:0 6px 16px rgba(0,0,0,0.15);}
+        .container{max-width:1200px;margin:60px auto;padding:0 5%;}
+        .section-title{text-align:center;font-size:2.2rem;color:#1f2937;margin-bottom:40px;}
+        .feature-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+        .feature-card{background:#fff;padding:30px;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,0.06);}
+        .feature-card h3{color:#2563eb;font-size:1.3rem;margin-bottom:12px;}
+        .footer{background:#1f2937;color:#9ca3af;text-align:center;padding:30px 0;margin-top:40px;}
+    </style>
+</head>
+<body>
+    <div class="header-nav">
+        <div class="nav-wrap">
+            <a href="index.html" class="logo">Win64 API</a>
+            <div class="nav-menu">
+                <a href="index.html" class="active">首页</a>
+                <a href="start.html">快速上手</a>
+                <a href="api.html">API 文档</a>
+                <a href="download.html">下载中心</a>
+            </div>
+        </div>
+    </div>
+    <div class="banner">
+        <h1>Win64 API - 自研 Windows 64 位 GUI 开发库</h1>
+        <p>基于原生 Win32 接口深度封装，接口简洁易用，助力快速构建高性能桌面程序。</p>
+        <a href="start.html" class="btn">立即开始使用</a>
+    </div>
+    <div class="container">
+        <h2 class="section-title">核心优势与功能</h2>
+        <div class="feature-list">
+            <div class="feature-card">
+                <h3>极简接口设计</h3>
+                <p>统一命名风格，简化原生 Win32 复杂调用，降低 Windows 桌面开发门槛。</p>
+            </div>
+            <div class="feature-card">
+                <h3>全套标准控件</h3>
+                <p>内置按钮、标签、编辑框、列表、进度条等常用控件，支持自定义样式与消息回调。</p>
+            </div>
+            <div class="feature-card">
+                <h3>系统视觉特效</h3>
+                <p>原生对接 DWM 窗口管理器，支持 Win10/Win11 云母、亚克力、窗口圆角效果。</p>
+            </div>
+            <div class="feature-card">
+                <h3>完整 GDI 绘图</h3>
+                <p>封装画笔、画刷、图形、文本绘制接口，轻松实现自定义界面绘制。</p>
+            </div>
+            <div class="feature-card">
+                <h3>丰富系统能力</h3>
+                <p>支持右键菜单、系统托盘、全局热键、文件读写、注册表等常用功能。</p>
+            </div>
+            <div class="feature-card">
+                <h3>高 DPI 原生适配</h3>
+                <p>默认开启高分屏感知，高分辨率显示器下界面不模糊、布局不错乱。</p>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <p>Win64 API 官网中文版 &copy; 自研开源 GUI 库 | 专注 Windows 64 位桌面开发</p>
+    </div>
+    <script>hljs.highlightAll();</script>
+</body>
+</html>

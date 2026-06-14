@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>API 文档 - Win64 API 官网中文版</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",system-ui,sans-serif;}
+        body{background:#f8f9fa;color:#333;line-height:1.7;}
+        .header-nav{background:#1f2937;padding:0 5%;position:sticky;top:0;z-index:100;}
+        .nav-wrap{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;}
+        .logo{color:#fff;font-size:1.6rem;font-weight:bold;text-decoration:none;}
+        .nav-menu a{color:#d1d5db;text-decoration:none;margin-left:28px;font-size:1rem;transition:color 0.25s;}
+        .nav-menu a:hover{color:#3b82f6;}
+        .nav-menu a.active{color:#3b82f6;}
+        .container{max-width:1100px;margin:50px auto;padding:0 5%;}
+        h1{font-size:2rem;color:#1f2937;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #e5e7eb;}
+        .api-group{background:#fff;border-radius:10px;box-shadow:0 2px 12px rgba(0,0,0,0.06);padding:24px;margin:20px 0;}
+        .api-group h2{color:#2563eb;font-size:1.3rem;margin-bottom:16px;}
+        table{width:100%;border-collapse:collapse;margin:10px 0;}
+        th,td{border:1px solid #e5e7eb;padding:10px 12px;text-align:left;}
+        th{background:#f3f4f6;font-weight:600;}
+        .footer{background:#1f2937;color:#9ca3af;text-align:center;padding:30px 0;margin-top:60px;}
+    </style>
+</head>
+<body>
+    <div class="header-nav">
+        <div class="nav-wrap">
+            <a href="index.html" class="logo">Win64 API</a>
+            <div class="nav-menu">
+                <a href="index.html">首页</a>
+                <a href="start.html">快速上手</a>
+                <a href="api.html" class="active">API 文档</a>
+                <a href="download.html">下载中心</a>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h1>Win64 API 完整文档</h1>
+        <div class="api-group">
+            <h2>一、窗口基础 API</h2>
+            <table>
+                <tr>
+                    <th>函数名称</th>
+                    <th>功能说明</th>
+                </tr>
+                <tr>
+                    <td>Win64_CreateWindow</td>
+                    <td>创建主窗口，传入窗口样式配置</td>
+                </tr>
+                <tr>
+                    <td>Win64_DestroyWindow</td>
+                    <td>销毁指定窗口</td>
+                </tr>
+                <tr>
+                    <td>Win64_SetWindowCallback</td>
+                    <td>绑定窗口消息回调函数</td>
+                </tr>
+                <tr>
+                    <td>Win64_MessageLoop</td>
+                    <td>启动全局消息循环</td>
+                </tr>
+                <tr>
+                    <td>Win64_QuitMessageLoop</td>
+                    <td>退出消息循环</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="api-group">
+            <h2>二、标准控件 API</h2>
+            <table>
+                <tr>
+                    <th>函数名称</th>
+                    <th>功能说明</th>
+                </tr>
+                <tr>
+                    <td>Win64_CreateButton</td>
+                    <td>创建按钮控件</td>
+                </tr>
+                <tr>
+                    <td>Win64_CreateLabel</td>
+                    <td>创建文本标签控件</td>
+                </tr>
+                <tr>
+                    <td>Win64_CreateEdit</td>
+                    <td>创建编辑框控件</td>
+                </tr>
+                <tr>
+                    <td>Win64_CreateListBox</td>
+                    <td>创建列表框控件</td>
+                </tr>
+                <tr>
+                    <td>Win64_CreateProgress</td>
+                    <td>创建进度条控件</td>
+                </tr>
+                <tr>
+                    <td>Win64_SetControlText</td>
+                    <td>设置控件显示文本</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="api-group">
+            <h2>三、窗口样式与特效配置项</h2>
+            <table>
+                <tr>
+                    <th>配置字段</th>
+                    <th>作用说明</th>
+                </tr>
+                <tr>
+                    <td>EnableMica</td>
+                    <td>开启 Win11 云母特效</td>
+                </tr>
+                <tr>
+                    <td>EnableAcrylic</td>
+                    <td>开启亚克力透明特效</td>
+                </tr>
+                <tr>
+                    <td>CornerRadius</td>
+                    <td>设置窗口圆角半径</td>
+                </tr>
+                <tr>
+                    <td>HighDpiAware</td>
+                    <td>开启高分屏 DPI 适配</td>
+                </tr>
+                <tr>
+                    <td>CanResize</td>
+                    <td>允许窗口拖拽缩放</td>
+                </tr>
+                <tr>
+                    <td>CenterScreen</td>
+                    <td>程序启动时窗口居中</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="api-group">
+            <h2>四、扩展功能模块</h2>
+            <table>
+                <tr>
+                    <th>功能模块</th>
+                    <th>包含能力</th>
+                </tr>
+                <tr>
+                    <td>菜单与系统托盘</td>
+                    <td>右键菜单、系统托盘图标、托盘消息</td>
+                </tr>
+                <tr>
+                    <td>热键与定时器</td>
+                    <td>全局热键注册、定时任务</td>
+                </tr>
+                <tr>
+                    <td>文件与配置</td>
+                    <td>文件读写、INI 配置、注册表操作</td>
+                </tr>
+                <tr>
+                    <td>GDI 绘图</td>
+                    <td>画笔、画刷、图形、自定义绘制</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+    <div class="footer">
+        <p>Win64 API 官网中文版 &copy; 自研开源 GUI 库 | 专注 Windows 64 位桌面开发</p>
+    </div>
+    <script>hljs.highlightAll();</script>
+</body>
+</html>

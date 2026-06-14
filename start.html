@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>快速上手 - Win64 API 官网中文版</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",system-ui,sans-serif;}
+        body{background:#f8f9fa;color:#333;line-height:1.7;}
+        .header-nav{background:#1f2937;padding:0 5%;position:sticky;top:0;z-index:100;}
+        .nav-wrap{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;}
+        .logo{color:#fff;font-size:1.6rem;font-weight:bold;text-decoration:none;}
+        .nav-menu a{color:#d1d5db;text-decoration:none;margin-left:28px;font-size:1rem;transition:color 0.25s;}
+        .nav-menu a:hover{color:#3b82f6;}
+        .nav-menu a.active{color:#3b82f6;}
+        .container{max-width:1000px;margin:50px auto;padding:0 5%;}
+        h1{font-size:2rem;color:#1f2937;margin-bottom:20px;padding-bottom:10px;border-bottom:2px solid #e5e7eb;}
+        h2{font-size:1.4rem;color:#2563eb;margin:30px 0 15px;}
+        p{margin-bottom:16px;font-size:1rem;}
+        pre{border-radius:8px;overflow-x:auto;margin:16px 0;}
+        code{font-family:Consolas,monospace;}
+        .tip{background:#eff6ff;border-left:4px solid #3b82f6;padding:12px 16px;margin:20px 0;border-radius:0 6px 6px 0;}
+        .footer{background:#1f2937;color:#9ca3af;text-align:center;padding:30px 0;margin-top:60px;}
+    </style>
+</head>
+<body>
+    <div class="header-nav">
+        <div class="nav-wrap">
+            <a href="index.html" class="logo">Win64 API</a>
+            <div class="nav-menu">
+                <a href="index.html">首页</a>
+                <a href="start.html" class="active">快速上手</a>
+                <a href="api.html">API 文档</a>
+                <a href="download.html">下载中心</a>
+            </div>
+        </div>
+    </div>
+    <div class="container">
+        <h1>快速上手 - 环境搭建与综合示例</h1>
+        <h2>一、开发环境要求</h2>
+        <p>推荐使用 Visual Studio 2019 / 2022，平台选择 <strong>x64</strong>，仅支持 Windows 64 位系统。</p>
+
+        <h2>二、工程部署步骤</h2>
+        <p>1. 新建动态链接库(DLL)项目，放入 <code>win64.h</code> 与库源码，编译生成 <code>win64.dll</code> 和 <code>win64.lib</code>。</p>
+        <p>2. 新建 Windows 应用项目，引入头文件 <code>win64.h</code>。</p>
+        <p>3. 配置项目：添加 lib 目录到附加库目录，将 <code>win64.lib</code> 加入附加依赖项。</p>
+        <p>4. 运行程序前，将 <code>win64.dll</code> 放置到 EXE 同目录。</p>
+
+        <h2>三、综合演示示例</h2>
+        <p>本示例实现：<strong>自定义标题栏、窗口拖拽、按钮点击交互、标签文本更新</strong>，同时启用窗口圆角与云母特效。</p>
+<pre><code class="language-c">
+#include "win64.h"
+#include &lt;windows.h&gt;
+
+int wmain();
+int WINAPI WinMain(HINSTANCE hInstance,HINSTANCE hPrevInstance,LPSTR lpCmdLine,int nCmdShow)
+{
+    return wmain();
+}
+
+#define ID_BTN_TEST   1001
+#define ID_LABEL_TIP  1002
+#define ID_LABEL_CAP  1003
+
+WIN64_CONTROL g_hCapLabel = NULL;
+WIN64_CONTROL g_hTipLabel = NULL;
+static WIN64_BOOL g_bDrag = WIN64_FALSE;
+static POINT g_ptDrag = {0};
+#define CAP_WIDTH  800
+#define CAP_HEIGHT 40
+
+WIN64_BOOL WindowMsgCallback(WIN64_HWND hWnd,UINT msg,WPARAM wParam,LPARAM lParam)
+{
+    switch(msg)
+    {
+        case WM_CLOSE:
+            Win64_DestroyWindow(hWnd);
+            Win64_QuitMessageLoop(0);
+            return WIN64_TRUE;
+        case WM_COMMAND:
+            if(LOWORD(wParam)==ID_BTN_TEST)
+            {
+                Win64_SetControlText(g_hTipLabel,L"按钮点击测试成功");
+            }
+            break;
+        case WM_LBUTTONDOWN:
+        {
+            POINT pt={LOWORD(lParam),HIWORD(lParam)};
+            if(pt.y &lt; CAP_HEIGHT)
+            {
+                g_bDrag=WIN64_TRUE;
+                g_ptDrag=pt;
+                SetCapture(hWnd);
+            }
+            break;
+        }
+        case WM_MOUSEMOVE:
+        {
+            if(g_bDrag)
+            {
+                POINT pt={LOWORD(lParam),HIWORD(lParam)};
+                int dx=pt.x-g_ptDrag.x;
+                int dy=pt.y-g_ptDrag.y;
+                RECT wndRC;
+                GetWindowRect(hWnd,&amp;wndRC);
+                SetWindowPos(hWnd,NULL,wndRC.left+dx,wndRC.top+dy,0,0,SWP_NOSIZE|SWP_NOZORDER);
+            }
+            break;
+        }
+        case WM_LBUTTONUP:
+            if(g_bDrag)
+            {
+                g_bDrag=WIN64_FALSE;
+                ReleaseCapture();
+            }
+            break;
+    }
+    return WIN64_FALSE;
+}
+
+int wmain()
+{
+    Win64_WindowStyle winStyle={0};
+    winStyle.Width=800;
+    winStyle.Height=600;
+    winStyle.CenterScreen=WIN64_TRUE;
+    winStyle.CanResize=WIN64_TRUE;
+    winStyle.HighDpiAware=WIN64_TRUE;
+    winStyle.CornerRadius=16;
+    winStyle.EnableMica=WIN64_TRUE;
+
+    WIN64_HWND hMainWnd=Win64_CreateWindow(L"Win64 API 演示",&amp;winStyle);
+    if(!hMainWnd) return 0;
+    Win64_SetWindowCallback(hMainWnd,WindowMsgCallback);
+
+    Win64_ControlStyle ctrlStyle={0};
+    ctrlStyle.Position.Left=0;
+    ctrlStyle.Position.Top=0;
+    ctrlStyle.Position.Right=CAP_WIDTH;
+    ctrlStyle.Position.Bottom=CAP_HEIGHT;
+    ctrlStyle.FontName=L"微软雅黑";
+    ctrlStyle.FontSize=18;
+    ctrlStyle.FontWeight=FW_BOLD;
+    ctrlStyle.Visible=WIN64_TRUE;
+    g_hCapLabel=Win64_CreateLabel(hMainWnd,ID_LABEL_CAP,L"Win64 自定义标题栏",&amp;ctrlStyle);
+
+    ctrlStyle.Position.Left=50;
+    ctrlStyle.Position.Top=50;
+    ctrlStyle.Position.Right=200;
+    ctrlStyle.Position.Bottom=100;
+    ctrlStyle.FontSize=0;
+    ctrlStyle.FontWeight=FW_NORMAL;
+    Win64_CreateButton(hMainWnd,ID_BTN_TEST,L"测试按钮",&amp;ctrlStyle);
+
+    ctrlStyle.Position.Top=120;
+    ctrlStyle.Position.Bottom=160;
+    g_hTipLabel=Win64_CreateLabel(hMainWnd,ID_LABEL_TIP,L"欢迎使用 Win64 API",&amp;ctrlStyle);
+
+    Win64_MessageLoop();
+    return 0;
+}
+</code></pre>
+        <div class="tip">
+            <strong>功能说明：</strong>运行后可拖动顶部自定义标题栏移动窗口，点击测试按钮可更新下方文本，窗口自带圆角与 Win11 云母特效。
+        </div>
+    </div>
+    <div class="footer">
+        <p>Win64 API 官网中文版 &copy; 自研开源 GUI 库 | 专注 Windows 64 位桌面开发</p>
+    </div>
+    <script>hljs.highlightAll();</script>
+</body>
+</html>

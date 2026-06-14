@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>下载中心 - Win64 API 官网中文版</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/styles/atom-one-dark.min.css">
+    <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.9.0/build/highlight.min.js"></script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:"Microsoft Yahei",system-ui,sans-serif;}
+        body{background:#f8f9fa;color:#333;line-height:1.7;}
+        .header-nav{background:#1f2937;padding:0 5%;position:sticky;top:0;z-index:100;}
+        .nav-wrap{max-width:1200px;margin:0 auto;height:60px;display:flex;align-items:center;justify-content:space-between;}
+        .logo{color:#fff;font-size:1.6rem;font-weight:bold;text-decoration:none;}
+        .nav-menu a{color:#d1d5db;text-decoration:none;margin-left:28px;font-size:1rem;transition:color 0.25s;}
+        .nav-menu a:hover{color:#3b82f6;}
+        .nav-menu a.active{color:#3b82f6;}
+        .container{max-width:900px;margin:60px auto;padding:0 5%;}
+        h1{font-size:2rem;color:#1f2937;margin-bottom:30px;padding-bottom:10px;border-bottom:2px solid #e5e7eb;}
+        .download-card{background:#fff;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0.06);padding:28px;margin:20px 0;display:flex;justify-content:space-between;align-items:center;}
+        .download-info h3{color:#2563eb;font-size:1.25rem;margin-bottom:8px;}
+        .download-btn{display:inline-block;padding:10px 24px;background:#2563eb;color:#fff;text-decoration:none;border-radius:6px;font-weight:500;transition:background 0.25s;border:none;cursor:pointer;font-size:1rem;}
+        .download-btn:hover{background:#1d4ed8;}
+        .download-btn.disabled{background:#94a3b8;cursor:not-allowed;pointer-events:auto;}
+        .download-btn.disabled:hover{background:#94a3b8;}
+        .desc{color:#666;font-size:0.95rem;}
+        .tip{background:#fff3cd;border-left:4px solid #ffc107;padding:14px;border-radius:6px;margin:25px 0;}
+        .footer{background:#1f2937;color:#9ca3af;text-align:center;padding:30px 0;margin-top:60px;}
+    </style>
+</head>
+<body>
+    <div class="header-nav">
+        <div class="nav-wrap">
+            <a href="index.html" class="logo">Win64 API</a>
+            <div class="nav-menu">
+                <a href="index.html">首页</a>
+                <a href="start.html">快速上手</a>
+                <a href="api.html">API 文档</a>
+                <a href="download.html" class="active">下载中心</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Win64 API - 资源下载</h1>
+
+        <!-- 访问提示 -->
+        <div class="tip">
+            提示：下载链接为 GitHub 境外地址，若无法正常访问，可切换网络环境或手动前往仓库下载对应 ZIP 压缩包。
+        </div>
+
+        <!-- 开发库正式包 -->
+        <div class="download-card">
+            <div class="download-info">
+                <h3>开发库正式包（ZIP）</h3>
+                <p class="desc">包含：win64.h、win64.dll、win64.lib 运行库与头文件</p>
+            </div>
+            <a href="https://github.com/SuiYe-18/Win-64-API/archive/refs/heads/main.zip" class="download-btn">下载 ZIP</a>
+        </div>
+
+        <!-- 完整源码包 -->
+        <div class="download-card">
+            <div class="download-info">
+                <h3>完整源码包（ZIP）</h3>
+                <p class="desc">整套 Win64 API 库源代码，可自行编译、二次开发</p>
+            </div>
+            <a href="https://github.com/SuiYe-18/Win-64-API-Code/archive/refs/heads/main.zip" class="download-btn">下载 ZIP</a>
+        </div>
+
+        <!-- 示例工程合集（未完工） -->
+        <div class="download-card">
+            <div class="download-info">
+                <h3>示例工程合集</h3>
+                <p class="desc">包含窗口、控件、绘图、特效全套演示 Demo 工程</p>
+            </div>
+            <button class="download-btn disabled" onclick="alert('该项目还未完工')">暂未发布</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Win64 API 官网中文版 &copy; 自研开源 GUI 库 | 专注 Windows 64 位桌面开发</p>
+    </div>
+
+    <script>hljs.highlightAll();</script>
+</body>
+</html>
